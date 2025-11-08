@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Remove An Employee</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+            body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .page-title {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+</style>
+</head>
+  <body>
+    <div class="container">
+        <h1>Remove An Employee.</h1>
+        <hr>
+        <a class="btn btn-primary" href="/allemp" role="button">View All Employee</a>
+        <a class="btn btn-primary" href="/addemp" role="button">Add An Employee</a>
+        <a class="btn btn-primary" href="/removeemp" role="button">Remove An Employee</a>
+        <a class="btn btn-primary" href="/filteremp" role="button">Filter Employee Details</a>
+        <hr>
+        <div class="dropdown">
+          <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Choose Employee To Be Removed
+          </button>
+          <ul class="dropdown-menu">
+              {% for emp in emps %}
+            <li><a class="dropdown-item" href="/removeemp/{{emp.id}}">{{ emp.fst_name }} {{ emp.lst_name }}</a></li>
+              {% endfor %}
+          </ul>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

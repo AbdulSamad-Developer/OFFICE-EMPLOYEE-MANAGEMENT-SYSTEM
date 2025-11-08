@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View All Employee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .page-title {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .table {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        tbody tr:hover {
+            background-color: #f8f9ff;
+            transition: all 0.3s ease;
+        }
+        .btn-add {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: transform 0.3s ease;
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+    </style>
+
+</head>
+  <body>
+    <div class="container">
+        <h1>View All Employee.</h1>
+        <hr>
+        <a class="btn btn-primary" href="/allemp" role="button">View All Employee</a>
+        <a class="btn btn-primary" href="/addemp" role="button">Add An Employee</a>
+        <a class="btn btn-primary" href="/removeemp" role="button">Remove An Employee</a>
+        <a class="btn btn-primary" href="/filteremp" role="button">Filter Employee Details</a>
+        <hr>
+        <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Department</th>
+            <th>Role</th>
+            <th>Salary</th>
+            <th>Bonus</th>
+            <th>Phone</th>
+            <th>Hire Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for emp in emps %}
+          <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.fst_name }}</td>
+            <td>{{ emp.lst_name }}</td>
+            <td><span class="badge bg-primary">{{ emp.dept }}</span></td>
+            <td>{{ emp.role }}</td>
+            <td>{{ emp.salary }}</td>
+            <td>{{ emp.bonus }}</td>
+            <td>{{ emp.phone }}</td>
+            <td>{{ emp.hire_date }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="10" class="text-center text-muted py-3">No Employees Found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
